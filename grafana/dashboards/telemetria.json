@@ -1,0 +1,53 @@
+{
+  "title": "Telemetr\u00eda IoT Industrial",
+  "timezone": "browser",
+  "schemaVersion": 36,
+  "version": 1,
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Voltaje (V)",
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "query": "from(bucket: \"telemetry\") |> range(start: -24h) |> filter(fn: (r) => r._field == \"voltage\")"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Corriente (A)",
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 8
+      },
+      "targets": [
+        {
+          "query": "from(bucket: \"telemetry\") |> range(start: -24h) |> filter(fn: (r) => r._field == \"current\")"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Energ\u00eda (kWh)",
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 16
+      },
+      "targets": [
+        {
+          "query": "from(bucket: \"telemetry\") |> range(start: -24h) |> filter(fn: (r) => r._field == \"energy_kwh\")"
+        }
+      ]
+    }
+  ]
+}
